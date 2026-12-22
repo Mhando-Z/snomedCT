@@ -1,0 +1,11 @@
+export const ROOT = "138875005";
+export const IS_A = "116680003";
+export const FSN = "900000000000003001";
+export const SYNONYM = "900000000000013009";
+export const PREFERRED = "900000000000548007";
+export const GB = "900000000000508004";
+export const US = "900000000000509007";
+export const PRIMITIVE = "900000000000074008";
+export const DEFINED = "900000000000073002";
+export const INDEX_VERSION = 1;
+export const EXAMPLES = ["44054006", "11530004", "80146002"];

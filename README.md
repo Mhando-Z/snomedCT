@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# SNOMED CT Explorer
 
-## Getting Started
+Browse the SNOMED CT International Edition Snapshot in this Next.js app. Search for an English term, synonym, or exact concept ID. Filter by semantic tag, active status, or availability of a written definition. Concept pages include GB and US term preferences, direct parents and children, inferred attributes, and International Edition ICD-10 map entries.
 
-First, run the development server:
+## Run locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Use Node.js 22.13 or newer. Install the dependencies with the package manager declared in `package.json` if they are missing. From the `snomed` folder, run:
+
+```powershell
+npm.cmd run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). On other platforms, use `npm run dev`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+The first start indexes the Snapshot in the parent folder. The December 2026 release takes about 800 MB for the index, in addition to the extracted RF2 files. Later starts reuse the index for the same release. The app reads it locally and uses GB English for display terms. Search includes English descriptions across both dialects.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To index a different International Edition Snapshot, pass the extracted release folder (the directory containing both `Snapshot` and `release_package_information.json`):
 
-## Learn More
+```powershell
+$env:SNOMED_RF2_ROOT = 'C:\SNOMED\extracted-release'
+npm.cmd run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+For a production-mode run, index the release first:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```powershell
+npm.cmd run index:snomed
+npm.cmd run build
+npm.cmd run start -- --hostname 127.0.0.1
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Stop the app before changing the indexed release. Keep the RF2 files and the generated `.snomed` index private under the terms of your SNOMED CT license.

@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "index:snomed": "node scripts/index-release.mjs",
+    "predev": "npm run index:snomed",
     "dev": "next dev",
     "build": "next build",
     "start": "next start"
